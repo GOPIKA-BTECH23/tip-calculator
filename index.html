@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Tip Calculator</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+    }
+
+    .card {
+      background: white;
+      padding: 25px;
+      width: 320px;
+      border-radius: 12px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      text-align: center;
+    }
+
+    h1 {
+      margin-bottom: 20px;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      font-size: 16px;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      margin-top: 15px;
+      background: #667eea;
+      color: white;
+      border: none;
+      font-size: 16px;
+      cursor: pointer;
+      border-radius: 6px;
+    }
+
+    .result {
+      margin-top: 15px;
+      font-size: 16px;
+    }
+
+    .error {
+      color: red;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="card">
+    <h1>Tip Calculator</h1>
+
+    <input type="number" id="bill" placeholder="Bill Amount">
+    <input type="number" id="tip" placeholder="Tip Percentage">
+
+    <button onclick="calculate()">Calculate</button>
+
+    <div class="error" id="error"></div>
+
+    <div class="result">
+      <p>Tip Amount: ₹<span id="tipAmount">0.00</span></p>
+      <p>Total Amount: ₹<span id="totalAmount">0.00</span></p>
+    </div>
+  </div>
+
+  <script>
+    function calculate() {
+      const bill = parseFloat(document.getElementById("bill").value);
+      const tip = parseFloat(document.getElementById("tip").value);
+      const error = document.getElementById("error");
+
+      if (isNaN(bill) || isNaN(tip) || bill < 0 || tip < 0) {
+        error.textContent = "Please enter valid values";
+        return;
+      }
+
+      error.textContent = "";
+
+      const tipAmount = (bill * tip) / 100;
+      const totalAmount = bill + tipAmount;
+
+      document.getElementById("tipAmount").textContent = tipAmount.toFixed(2);
+      document.getElementById("totalAmount").textContent = totalAmount.toFixed(2);
+    }
+  </script>
+</body>
+</html>
